@@ -21,7 +21,7 @@ jobs:
         branch:
           - main
     steps:
-      - uses: actions/github-script@v7
+      - uses: actions/github-script@v7 # v7 (floating tag)
         with:
           github-token: ${{secrets.SCHEDULE_WORKFLOW_TOKEN}}
           script: |

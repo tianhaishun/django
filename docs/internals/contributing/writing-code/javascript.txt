@@ -107,9 +107,12 @@ To run the tests from the command line, you need to have `Node.js`_ installed.
 After installing ``Node.js``, install the JavaScript test dependencies by
 running the following from the root of your Django checkout:
 
+When you change JavaScript dependencies in ``package.json``, update
+``package-lock.json`` in the same commit.
+
 .. console::
 
-    $ npm install
+    $ npm ci
 
 Then run the tests with:
 

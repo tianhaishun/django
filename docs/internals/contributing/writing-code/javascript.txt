@@ -104,6 +104,9 @@ Testing from the command line
 
 To run the tests from the command line, you need to have `Node.js`_ installed.
 
+Recommended local versions are Node.js 20.9.0+ and npm 10.0.0+
+(the same Node.js major version used in CI).
+
 After installing ``Node.js``, install the JavaScript test dependencies by
 running the following from the root of your Django checkout:
 

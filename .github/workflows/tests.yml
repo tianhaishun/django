@@ -46,11 +46,21 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ensure lockfile is updated when package.json changes
+        if: github.event_name == 'pull_request'
+        run: |
+          changed_files=$(git diff --name-only origin/${{ github.base_ref }}...HEAD)
+          if echo "$changed_files" | grep -q '^package.json$' && ! echo "$changed_files" | grep -q '^package-lock.json$'; then
+            echo "package.json changed without updating package-lock.json."
+            exit 1
+          fi
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-          cache-dependency-path: '**/package.json'
-      - run: npm install
+          cache-dependency-path: '**/package-lock.json'
+      - run: npm ci
       - run: npm test

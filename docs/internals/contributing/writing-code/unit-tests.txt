@@ -136,8 +136,8 @@ necessary for the majority of patches. To run the JavaScript tests using
 
     $ tox -e javascript
 
-This command runs ``npm install`` to ensure test requirements are up to
-date and then runs ``npm test``.
+This command runs ``npm ci`` to install test requirements from
+``package-lock.json`` and then runs ``npm test``.
 
 Running tests using ``django-docker-box``
 -----------------------------------------
